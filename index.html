@@ -9,11 +9,20 @@
 <meta property="og:url" content="https://foilora.app/">
 <meta property="og:title" content="Foilora · Tutto il mondo delle carte, in un'app sola">
 <meta property="og:description" content="Il prezzo finito del tuo mazzo, spedizione inclusa. Riftbound, Magic, Pokémon, One Piece.">
+<meta property="og:image" content="https://foilora.app/anteprima-link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foilora: tutto il mondo delle carte, in un'app sola. Il prezzo finito del tuo mazzo, spedizione inclusa.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="canonical" href="https://foilora.app/">
 <meta name="theme-color" content="#0B0A16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='.4' x2='1' y2='.6'%3E%3Cstop offset='0' stop-color='%237CF7E4'/%3E%3Cstop offset='.38' stop-color='%238B7BFF'/%3E%3Cstop offset='.68' stop-color='%23FF7AD9'/%3E%3Cstop offset='1' stop-color='%23FFD27A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cpath d='M23 16H45.7V24H32.2V31H43.5V39H32.2V51H23Z' fill='%230B0A16'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="font/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(font/inter.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-style:normal;font-weight:200 900;font-display:swap;src:url(font/unbounded.woff2) format("woff2")}
 :root{--notte:#0B0A16;--inchiostro:#1A1630;--inchiostro2:#241F42;--bordo:#2E2856;--bordo2:#3A3360;--chiaro:#F4F1FF;--tenue:#B3ADD1;
   --viola:#8B7BFF;--acqua:#7CF7E4;--rosa:#FF7AD9;--oro:#FFD27A;--foil:linear-gradient(100deg,#7CF7E4 0%,#8B7BFF 38%,#FF7AD9 68%,#FFD27A 100%);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +36,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .marchio .logo{width:32px;height:32px;display:block;flex:none;filter:drop-shadow(0 0 10px rgba(139,123,255,.45))}
 nav a{color:var(--tenue);text-decoration:none;margin-left:22px;font-weight:500}
 nav a:hover{color:var(--chiaro)}
-.eroe{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:44px 0 30px}
+.cta-mobile{display:none;padding:10px 18px;min-height:44px;align-items:center;border-radius:999px;background:var(--foil);color:var(--notte);font-weight:700;text-decoration:none}
+.eroe{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0 30px}
 h1{font:700 clamp(32px,5vw,56px)/1.08 Unbounded,"Segoe UI",sans-serif;margin:0;text-wrap:balance}
 h1 span{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eroe p{color:var(--tenue);font-size:19px;margin:20px 0 28px;max-width:540px}
@@ -35,23 +45,42 @@ h1 span{background:var(--foil);-webkit-background-clip:text;background-clip:text
 .pulsante:focus-visible,input:focus-visible{outline:3px solid var(--acqua);outline-offset:3px}
 .stato{display:inline-flex;align-items:center;gap:10px;margin-left:14px;color:var(--tenue);font-weight:600;font-size:15px}
 .stato b{width:9px;height:9px;border-radius:50%;background:var(--acqua);box-shadow:0 0 12px var(--acqua)}
-/* Esempio "Completa il mazzo" disegnato in HTML: leggibile anche sul telefono */
-.esempio{background:linear-gradient(180deg,var(--inchiostro2),var(--inchiostro));border:1px solid var(--bordo2);border-radius:28px;padding:24px;box-shadow:0 30px 80px rgba(139,123,255,.25)}
-.esempio .titolo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
-.esempio .titolo strong{font:700 19px Unbounded,"Segoe UI",sans-serif}
-.esempio .titolo small{color:var(--tenue);font-size:13px}
-.righe{list-style:none;margin:0;padding:0;font-size:15px}
-.righe li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--bordo)}
-.righe li span:first-child{color:var(--chiaro)}
-.righe em{font-style:normal;color:var(--tenue);margin-right:6px}
-.righe li span:last-child,.conto span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
-.conto{margin-top:12px;font-size:15px;color:var(--tenue)}
-.conto div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.totale{margin-top:12px;padding:14px 16px;border-radius:18px;background:rgba(124,247,228,.08);border:1px solid rgba(124,247,228,.35);display:flex;justify-content:space-between;align-items:center;gap:12px}
-.totale span:first-child{font-weight:600}
-.totale small{display:block;color:var(--tenue);font-weight:400;font-size:13px}
-.totale b{font:700 26px Unbounded,"Segoe UI",sans-serif;color:var(--acqua);white-space:nowrap}
-.nota{color:var(--tenue);font-size:13px;margin:10px 4px 0}
+.vetrina{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ventaglio{position:relative;width:100%;max-width:600px;aspect-ratio:560/300;margin:0 auto}
+.carta{position:absolute;top:5%;width:28%;border-radius:4.5%/3.3%;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform-origin:50% 110%;transition:transform .35s ease,box-shadow .35s ease;background:#000}
+.carta{container-type:inline-size;cursor:pointer}
+.carta img{display:block;width:100%;height:auto}
+.carta:nth-child(1){left:1.5%;transform:rotate(-8deg) translateY(4%);z-index:1}
+.carta:nth-child(2){left:25.5%;transform:rotate(-2.5deg);z-index:2}
+.carta:nth-child(3){left:46.5%;transform:rotate(2.5deg);z-index:3}
+.carta:nth-child(4){left:70.5%;transform:rotate(8deg) translateY(4%);z-index:4}
+.carta:hover,.carta:focus-visible,.carta.attiva{z-index:9;outline:none;box-shadow:0 26px 60px rgba(139,123,255,.55),0 0 0 1px rgba(255,210,122,.5)}
+.carta:nth-child(1):hover,.carta:nth-child(1):focus-visible,.carta:nth-child(1).attiva{transform:rotate(-8deg) translateY(-4%) scale(1.08)}
+.carta:nth-child(2):hover,.carta:nth-child(2):focus-visible,.carta:nth-child(2).attiva{transform:rotate(-2.5deg) translateY(-6%) scale(1.08)}
+.carta:nth-child(3):hover,.carta:nth-child(3):focus-visible,.carta:nth-child(3).attiva{transform:rotate(2.5deg) translateY(-6%) scale(1.08)}
+.carta:nth-child(4):hover,.carta:nth-child(4):focus-visible,.carta:nth-child(4).attiva{transform:rotate(8deg) translateY(-4%) scale(1.08)}
+.riflesso{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(124,247,228,.3) 42%,rgba(255,122,217,.3) 50%,rgba(255,210,122,.26) 58%,transparent 70%);background-size:250% 100%;mix-blend-mode:color-dodge;animation:foil 4.2s ease-in-out infinite}
+.carta:nth-child(2) .riflesso{animation-delay:.5s}.carta:nth-child(3) .riflesso{animation-delay:1s}.carta:nth-child(4) .riflesso{animation-delay:1.5s}
+@keyframes foil{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.riflesso{animation:none;background-position:50% 0}.carta{transition:none}}
+.prezzo-vivo{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:min(100%,340px);padding:16px 26px;border-radius:20px;background:linear-gradient(180deg,var(--inchiostro2),var(--inchiostro));border:1px solid var(--bordo2);box-shadow:0 20px 60px rgba(139,123,255,.22);text-align:center}
+.prezzo-vivo strong{font:700 19px/1.2 Unbounded,"Segoe UI",sans-serif}
+.prezzo-vivo span,.prezzo-vivo small{color:var(--tenue);font-size:14px}
+.prezzo-vivo small{margin-top:6px}
+.prezzo-vivo b{font:700 clamp(28px,3.4vw,38px)/1.1 Unbounded,"Segoe UI",sans-serif;color:var(--oro);white-space:nowrap}
+.prezzo-vivo .trend{color:var(--acqua);font-weight:600}
+.prezzo-vivo.cambia{animation:cambia .3s ease}
+@keyframes cambia{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.vetrina figcaption{color:var(--tenue);font-size:13px;text-align:center;max-width:560px}
+@media (max-width:600px){.ventaglio{max-width:420px;width:calc(100% - 32px)}}
+@media (max-width:860px){.eroe{gap:0;padding-top:28px}.eroe>div:first-child{display:contents}.eroe h1{order:1}.vetrina{order:2;margin:22px 0 4px}.eroe p{order:3;margin:18px 0 22px}.eroe .pulsante{order:4;justify-self:start}.eroe .stato{order:5}}
+.schermo{margin:0}
+.schermo img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid var(--bordo2);box-shadow:0 30px 80px rgba(139,123,255,.25)}
+.schermo figcaption{color:var(--tenue);font-size:13px;margin:10px 4px 0}
+.prezzo{display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center}
+.prezzo ul{margin:0;padding-left:20px;color:var(--tenue)}
+.prezzo li{margin:6px 0}
+.prezzo li b{color:var(--chiaro)}
 section{padding:60px 0 10px}
 h2{font:700 28px/1.2 Unbounded,"Segoe UI",sans-serif;margin:0 0 26px;text-wrap:balance}
 .griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -65,6 +94,11 @@ h2{font:700 28px/1.2 Unbounded,"Segoe UI",sans-serif;margin:0 0 26px;text-wrap:b
 .giochi span.primo{border-color:var(--viola);background:rgba(139,123,255,.15)}
 .prova{background:var(--inchiostro);border:1px solid var(--viola);border-radius:28px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 .prova p{color:var(--tenue);margin:0}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--inchiostro);border:1px solid var(--bordo);border-radius:18px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:44px;list-style-position:outside}
+.faq summary:focus-visible{outline:3px solid var(--acqua);outline-offset:3px;border-radius:8px}
+.faq details p{color:var(--tenue);margin:0 0 16px}
 form{display:grid;gap:12px}
 input[type=email]{width:100%;min-height:50px;padding:12px 16px;border-radius:14px;border:1px solid var(--bordo2);background:var(--notte);color:var(--chiaro);font:16px Inter,"Segoe UI",sans-serif}
 label.consenso{display:flex;gap:10px;align-items:flex-start;color:var(--tenue);font-size:14px}
@@ -76,63 +110,77 @@ label.consenso input{width:20px;height:20px;margin-top:2px;flex:none;accent-colo
 .en li{margin:4px 0}
 footer{padding:50px 0 40px;margin-top:60px;border-top:1px solid var(--bordo);color:var(--tenue);font-size:13.5px}
 footer p{margin:6px 0}
-@media (max-width:860px){.eroe,.prova{grid-template-columns:1fr}.griglia{grid-template-columns:1fr}nav{display:none}.stato{margin:14px 0 0;display:flex}}
-@media (max-width:600px){.esempio{padding:18px}.prova{padding:22px}}
+@media (max-width:860px){.eroe,.prova,.prezzo{grid-template-columns:1fr}.griglia{grid-template-columns:1fr}nav{display:none}.cta-mobile{display:inline-flex}.stato{margin:14px 0 0;display:flex}}
+@media (max-width:600px){.prova{padding:22px}}
 </style>
 </head>
 <body>
 <div class="contenitore">
   <header>
     <a class="marchio" href="#"><svg class="logo" aria-hidden="true" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='lg' x1='0' y1='.4' x2='1' y2='.6'><stop offset='0' stop-color='#7CF7E4'/><stop offset='.38' stop-color='#8B7BFF'/><stop offset='.68' stop-color='#FF7AD9'/><stop offset='1' stop-color='#FFD27A'/></linearGradient></defs><rect width='64' height='64' rx='17' fill='url(#lg)'/><path d='M23 16H45.7V24H32.2V31H43.5V39H32.2V51H23Z' fill='#0B0A16'/></svg>Foilora</a>
-    <nav><a href="#funzioni">Funzioni</a><a href="#come">Come funziona</a><a href="#giochi">Giochi</a><a href="#prova">Provala</a><a href="#english">English</a></nav>
+    <a class="cta-mobile" href="#prova">Provala</a>
+    <nav><a href="#prezzo">Prezzo finito</a><a href="#funzioni">Funzioni</a><a href="#domande">Domande</a><a href="#prova">Provala</a><a href="#english">English</a></nav>
   </header>
 
   <div class="eroe">
     <div>
       <h1>Tutto il mondo delle carte,<br><span>in un'app sola.</span></h1>
-      <p>Le funzioni delle app per carte che ci sono oggi, riunite in un'app sola e fatte meglio. Risparmi tempo e risparmi soldi:
-        scegli il mazzo che vuoi, trovi già tutte le carte, vedi subito il prezzo finito con la spedizione e lo compri in pochi tocchi.
-        Riftbound, Magic, Pokémon, One Piece e gli altri giochi.</p>
+      <p>Le funzioni che oggi trovi in tante app diverse, riunite in una sola. Incolli il mazzo, vedi quanto paghi davvero,
+        spedizione compresa, e lo compri in pochi tocchi. Riftbound, Magic, Pokémon, One Piece e gli altri giochi.</p>
       <a class="pulsante" href="#prova">Voglio provarla</a>
-      <span class="stato"><b></b>Prima versione in prova</span>
+      <span class="stato"><b></b>BETA · in prova</span>
     </div>
 
-    <div>
-      <div class="esempio" aria-label="Esempio della schermata Completa il mazzo">
-        <div class="titolo"><strong>Completa il mazzo</strong><small>Riftbound · 12 carte</small></div>
-        <ul class="righe">
-          <li><span><em>1×</em>Jinx, Loose Cannon</span><span>6,40 €</span></li>
-          <li><span><em>2×</em>Jinx, Rebel</span><span>2,40 €</span></li>
-          <li><span><em>1×</em>Yasuo, Remorseful</span><span>5,85 €</span></li>
-          <li><span><em>2×</em>Eclipse Herald</span><span>1,70 €</span></li>
-          <li><span><em>3×</em>Flurry of Blades</span><span>1,65 €</span></li>
-          <li><span><em>3×</em>Hidden Blade</span><span>3,75 €</span></li>
-        </ul>
-        <div class="conto">
-          <div><span>Carte</span><span>21,75 €</span></div>
-          <div><span>Spedizione (2 pacchi, tracciata)</span><span>4,90 €</span></div>
-          <div><span>Commissioni del negozio</span><span>1,69 €</span></div>
-        </div>
-        <div class="totale"><span>Prezzo finito<small>quello che paghi davvero</small></span><b>28,34 €</b></div>
+    <figure class="vetrina">
+      <div class="ventaglio">
+        <div class="carta" tabindex="0" data-nome="The One Ring" data-linea="Magic · LOTR · Showcase scroll" data-prezzo="511,27 €" data-copia="Near Mint · copia in inglese"><img src="carte/magic-the-one-ring.webp" width="560" height="782" alt="Magic: The One Ring, versione showcase"><span class="riflesso" aria-hidden="true"></span></div>
+        <div class="carta" tabindex="0" data-nome="Umbreon VMAX" data-linea="Pokémon · Evolving Skies · 215/203" data-prezzo="1.269,85 €" data-copia="Excellent (usata) · copia in inglese"><img src="carte/pokemon-umbreon-vmax.webp" width="560" height="781" alt="Pokémon: Umbreon VMAX, alternate art"><span class="riflesso" aria-hidden="true"></span></div>
+        <div class="carta" tabindex="0" data-nome="Monkey.D.Luffy Gear 5" data-linea="One Piece · OP-05 · Alternate Art" data-prezzo="124,82 €" data-copia="Near Mint · copia in giapponese"><img src="carte/onepiece-luffy-gear5.webp" width="560" height="782" alt="One Piece: Monkey.D.Luffy Gear 5, versione parallela"><span class="riflesso" aria-hidden="true"></span></div>
+        <div class="carta" tabindex="0" data-nome="Jinx, Demolitionist" data-linea="Riftbound · Vendetta · Showcase foil" data-prezzo="113,42 €" data-copia="Near Mint · copia in cinese"><img src="carte/riftbound-jinx.webp" width="560" height="782" alt="Riftbound: Jinx, Demolitionist, showcase"><span class="riflesso" aria-hidden="true"></span></div>
       </div>
-      <p class="nota">Esempio con prezzi dimostrativi.</p>
-    </div>
+      <div class="prezzo-vivo" aria-live="polite">
+        <strong id="pv-nome">Jinx, Demolitionist</strong>
+        <span id="pv-linea">Riftbound · Vendetta · Showcase foil</span>
+        <small>Prezzo finito più basso, 28/11/2026</small>
+        <b id="pv-prezzo">113,42 €</b>
+        <span class="trend" id="pv-copia">Near Mint · copia in cinese</span>
+      </div>
+      <figcaption>Passa sopra una carta, o toccala, per vedere il suo prezzo finito più basso: carta, spedizione e commissioni comprese, tra tutte le lingue e condizioni (sotto il prezzo vedi quale copia è). Dati veri da Foilora, 28/11/2026, alle 17. Il riflesso è un'anteprima dell'effetto foil.</figcaption>
+    </figure>
   </div>
+
+  <section id="prezzo">
+    <h2>Il prezzo finito, al centesimo</h2>
+    <div class="prezzo">
+      <figure class="schermo">
+        <img src="prezzo-finito.jpg" width="1200" height="586" alt="Completa il mazzo: 451,20 euro, 22 carte in 3 pacchi, risparmio di 40,04 euro mettendo le carte in 3 pacchi invece di 6" loading="lazy">
+        <figcaption>Schermata vera di Foilora (prezzi del 28/11/2026).</figcaption>
+      </figure>
+      <ul>
+        <li><b>Tutto compreso:</b> carte, spedizioni e commissioni, più il box di CardTrader Zero quando serve.</li>
+        <li><b>Uguale al carrello:</b> il totale di Foilora è identico a quello del carrello di CardTrader, verificato al centesimo su due carrelli veri.</li>
+        <li><b>Meno pacchi:</b> Foilora raggruppa le carte per spedirle insieme. In questo esempio 3 pacchi invece di 6, con 40,04 € risparmiati.</li>
+        <li><b>Scegli tu:</b> lingua, condizione, normale o foil, e il paese dove abiti.</li>
+      </ul>
+    </div>
+  </section>
 
   <section id="funzioni">
     <h2>Cosa fa Foilora oggi</h2>
     <div class="griglia">
       <div class="scheda"><h3>🔎 Cerca qualsiasi carta</h3><p>Tutte le edizioni e le stampe, con foto grande e le offerte in vendita su CardTrader a confronto: normale e foil, lingua e condizione.</p></div>
-      <div class="scheda"><h3>🧩 Completa il mazzo</h3><p>Incolli la lista e Foilora trova l'offerta più bassa per ogni carta, con il prezzo finito: spedizione e commissioni comprese.</p></div>
-      <div class="scheda"><h3>🏆 Mazzi pronti</h3><p>I mazzi del momento, ufficiali e dai tornei, divisi per livello: un tocco e vedi quanto costano.</p></div>
+      <div class="scheda"><h3>🧩 Completa il mazzo</h3><p>Incolli la lista e Foilora trova l'offerta più bassa per ogni carta, con il prezzo finito e la precedenza a CardTrader Zero. Nel nostro collaudo di oggi un mazzo Commander da 100 carte ha avuto il prezzo esatto in 43 secondi.</p></div>
+      <div class="scheda"><h3>🏆 Mazzi pronti</h3><p>588 mazzi pronti (526 di Magic e 62 di Riftbound), ufficiali e dai tornei, divisi per formato e livello. Scrivi il nome del mazzo o del comandante: un tocco e vedi tutte le carte e quanto costano.</p></div>
       <div class="scheda"><h3>🔥 Occasioni del giorno</h3><p>Le carte in vendita adesso molto sotto il prezzo degli altri venditori, prima che spariscano.</p></div>
       <div class="scheda"><h3>📈 Prezzi nel tempo</h3><p>Grafici dell'andamento registrato da Foilora, le carte in rialzo e quelle in ribasso: capisci quando conviene comprare.</p></div>
       <div class="scheda"><h3>🛒 Carrello in un tocco</h3><p>Foilora prepara il carrello sul negozio con i venditori scelti per spedire meno pacchi. Il pagamento lo fai sempre tu, sul sito del negozio.</p></div>
-      <div class="scheda"><h3>💎 La tua collezione</h3><p>Le carte che hai, con il loro valore aggiornato.</p></div>
+      <div class="scheda"><h3>💎 La tua collezione</h3><p>Il Vault: le carte che hai, con il loro valore aggiornato.</p></div>
+      <div class="scheda"><h3>📷 Scanner (in prova)</h3><p>Fotografi la carta e Foilora la riconosce e la mette nella tua collezione. La versione a video, con le carte passate davanti alla fotocamera, è ancora in prova.</p></div>
       <div class="scheda"><h3>⭐ Lista dei desideri</h3><p>Salvi le carte che vuoi e scegli un prezzo: Foilora ti avvisa quando scendono sotto.</p></div>
-      <div class="scheda"><h3>🛠️ Costruisci il mazzo</h3><p>Crei il tuo mazzo carta per carta e vedi subito quanto costa completarlo.</p></div>
+      <div class="scheda"><h3>🃏 Liste da ovunque</h3><p>Incolli la lista copiata da Moxfield, Arena, Pokémon TCG Live o dai siti di Riftbound: Foilora la legge così com'è, in qualsiasi lingua.</p></div>
       <div class="scheda"><h3>✦ Le carte come in mano</h3><p>Ogni carta si apre in grande e si muove con l'effetto della sua finitura: foil, holo, metallo.</p></div>
-      <div class="scheda presto"><h3>📱 In arrivo: l'app per il telefono</h3><p>Oggi Foilora funziona sul computer. Poi arriva sul telefono, con la tua collezione sempre con te.</p></div>
+      <div class="scheda presto"><h3>📱 In arrivo: l'app per il telefono</h3><p>Con un unico account per telefono e computer: la tua collezione e i tuoi mazzi sempre con te.</p></div>
+      <div class="scheda presto"><h3>🏅 In arrivo: carte gradate</h3><p>Una sezione solo per le carte gradate (PSA, BGS, CGC e gli altri), con i prezzi per ente e voto e il loro andamento nel tempo.</p></div>
       <div class="scheda presto"><h3>🏪 In arrivo: altri negozi</h3><p>Oggi i prezzi vengono da CardTrader. Vogliamo aggiungere altri negozi per confrontarli tutti insieme.</p></div>
     </div>
   </section>
@@ -148,7 +196,19 @@ footer p{margin:6px 0}
 
   <section id="giochi">
     <h2>Giochi</h2>
-    <div class="giochi"><span class="primo">Riftbound</span><span>Magic: The Gathering</span><span>Pokémon</span><span>One Piece</span><span>e gli altri giochi di carte collezionabili</span></div>
+    <div class="giochi"><span class="primo">Riftbound</span><span>Magic: The Gathering</span><span>Pokémon</span><span>One Piece</span><span>e gli altri giochi in vendita su CardTrader</span></div>
+  </section>
+
+  <section id="domande">
+    <h2>Domande frequenti</h2>
+    <div class="faq">
+      <details><summary>Foilora è gratis?</summary><p>Sì. Le funzioni principali sono e resteranno gratuite.</p></details>
+      <details><summary>Foilora compra le carte al posto mio?</summary><p>No, mai. Foilora prepara il carrello sul tuo account CardTrader: controlli tutto e paghi tu, sul loro sito.</p></details>
+      <details><summary>Da dove vengono i prezzi?</summary><p>Dalle offerte in vendita adesso su CardTrader, per lingua, condizione e finitura. Il totale è uguale a quello del carrello di CardTrader, con spedizioni e commissioni.</p></details>
+      <details><summary>Quali giochi ci sono?</summary><p>Riftbound, Magic: The Gathering, Pokémon, One Piece e gli altri giochi in vendita su CardTrader.</p></details>
+      <details><summary>Dove funziona?</summary><p>Oggi sul computer, in versione BETA. L'app per telefono e computer con un unico account è in arrivo.</p></details>
+      <details><summary>Cosa fate con la mia email?</summary><p>La usiamo solo per avvisarti quando c'è posto nella prova. Ci arriva tramite FormSubmit, non la diamo a nessuno e la cancelliamo quando ce lo chiedi.</p></details>
+    </div>
   </section>
 
   <section id="prova">
@@ -177,23 +237,26 @@ footer p{margin:6px 0}
         full price you actually pay (cards, shipping and marketplace fees) and the player always checks out on the marketplace website themselves.</p>
       <ul>
         <li>Card search with all printings and the listings currently for sale on CardTrader (finish, language, condition). More marketplaces are planned.</li>
-        <li>Deck completion at the lowest full price, ready-made decklists (official precons and published tournament lists, each with its source) and a deck builder.</li>
-        <li>Daily deals, price history recorded by Foilora, collection with its value, and a wishlist with price alerts.</li>
+        <li>Deck completion at the lowest full price, 588 ready-made decklists (526 Magic, 62 Riftbound) (official precons and tournament lists), and decklists pasted from Moxfield, Arena, Pokémon TCG Live or Riftbound sites. In today's test a 100-card Commander deck got its exact price in 43 seconds.</li>
+        <li>Daily deals, price history recorded by Foilora, collection with its value and a card scanner (in testing), and a wishlist with price alerts.</li>
+        <li>The total matches the CardTrader cart to the cent, including shipping, fees and the CardTrader Zero box.</li>
         <li>No gameplay simulation, no matchmaking or ranking, no betting, no blockchain. We do not publish play rates, win rates or matchup data.</li>
         <li>The core features are and will stay free.</li>
       </ul>
-      <p>Status: working desktop app in early testing; mobile app planned. Contact: <a href="mailto:foilora.tcg@gmail.com">foilora.tcg@gmail.com</a></p>
+      <p>Status: beta desktop app in early testing; a phone app (one account across phone and desktop) and a graded cards section are planned. Contact: <a href="mailto:foilora.tcg@gmail.com">foilora.tcg@gmail.com</a></p>
     </div>
   </section>
 
   <footer>
+    <p>Privacy: il sito non usa cookie, statistiche né servizi esterni, tranne FormSubmit per il modulo di iscrizione. L'email lasciata nel modulo arriva tramite FormSubmit e serve solo per la prova; per cancellarla scrivi a foilora.tcg@gmail.com.</p>
     <p>© 2026 Foilora · Contatti: <a href="mailto:foilora.tcg@gmail.com">foilora.tcg@gmail.com</a></p>
     <p>Foilora was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
     <p>Riftbound, League of Legends, Magic: The Gathering, Pokémon, One Piece, CardTrader and all other names are trademarks of their respective owners.
-      Foilora is an independent project and is not affiliated with, endorsed or sponsored by them.</p>
+      Foilora is an independent project and is not affiliated with, endorsed or sponsored by them. Card images © Wizards of the Coast, The Pokémon Company, Bandai and Riot Games, shown for illustration only.</p>
   </footer>
 </div>
 <script>
+(()=>{const pv=document.querySelector('.prezzo-vivo');if(!pv)return;const g=i=>document.getElementById(i);const set=c=>{const d=c.dataset;if(g('pv-nome').textContent===d.nome)return;g('pv-nome').textContent=d.nome;g('pv-linea').textContent=d.linea;g('pv-prezzo').textContent=d.prezzo;g('pv-copia').textContent=d.copia;pv.classList.remove('cambia');void pv.offsetWidth;pv.classList.add('cambia')};document.querySelectorAll('.carta').forEach(c=>{c.addEventListener('mouseenter',()=>set(c));c.addEventListener('focus',()=>set(c));c.addEventListener('click',()=>{document.querySelectorAll('.carta.attiva').forEach(x=>x.classList.remove('attiva'));c.classList.add('attiva');set(c)})})})();
 {
   const esito=document.getElementById('esito');
   if(/[?&]grazie=1/.test(location.search)) esito.textContent='Grazie! Ti scriviamo quando c\'è posto nella prova.';
